@@ -78,7 +78,11 @@ PHOTOS = {
     "european-starling": ["european-starling-crop.jpg", "european-starling-full.jpg",
                           "european-starling.jpg", "european-starling-2.jpg"],
     "rock-pigeon": ["rock-pigeon.jpg", "rock-pigeon-2.jpg"],
-    "cedar-waxwing": "cedar-waxwing.jpg",
+    # cedar-waxwing-2 (DSC06832) and american-crow (DSC06772) were two of the six
+    # "unidentified" 9 Aug frames in ~/Downloads/owie, worked out on 10 Nov. The crow
+    # is American on your say-so (the photo alone can't rule out Fish Crow).
+    "cedar-waxwing": ["cedar-waxwing.jpg", "cedar-waxwing-2.jpg"],
+    "american-crow": "american-crow.jpg",
 
     # September–October 2026 — Sony a6700 (originals in ~/Desktop/sept; DSC numbers below).
     # Goldfinch got extra photos behind its hero; the new robin (DSC08031), house sparrow

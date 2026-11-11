@@ -468,6 +468,15 @@ def optimize_photos():
             # from the camera, now -- the save below drops all metadata for good.
             # No camera date (an export that stripped it)? It counts as added today.
             if path in species_paths and os.path.basename(path) not in PHOTO_DATES:
+                # A crop is saved without camera data, so it has no date of its
+                # own. Counting it as "taken today" would quietly put it at the
+                # top of the homepage -- stop and say so instead.
+                if "-crop" in os.path.basename(path) and not exif_date(im):
+                    sys.exit("\nStopped: %s has no date.\n"
+                             "A cropped photo carries no camera date, so its date has to be\n"
+                             "written into scripts/photo_dates.json (use the date of the\n"
+                             "photo it was cropped from). Nothing was built or changed."
+                             % os.path.basename(path))
                 PHOTO_DATES[os.path.basename(path)] = exif_date(im) or TODAY.isoformat()
                 new_dates += 1
             # A camera records "this was shot in portrait" as an EXIF
@@ -581,9 +590,12 @@ def photo(label, key=None, aria_hidden=True):
 
 WRITTEN = set()
 
-# The Species page shows every bird's main photo as a small tile. Loading the
-# full 2000px photo for each one made that page about 20MB, so the build makes
-# a small copy of each main photo for the tiles. They are made straight into
+HOME_CHIPS = 5        # how many family chips the homepage "Browse" row shows
+
+# The Species page shows every bird's main photo as a small tile, and the
+# homepage shows its 18 photos small too. Loading the full 2000px photo for
+# each one made those pages about 20MB and 6MB, so the build makes a small
+# copy of each of those photos. They are made straight into
 # the upload folder (images/thumbs/) -- your own images/ folder never sees
 # them -- and only remade when the photo itself changes.
 THUMB_WIDTH = 640     # pixels; a tile is at most ~270 wide, doubled for sharp screens
@@ -611,6 +623,18 @@ def thumb_for(filename):
         return None
     WRITTEN.add(os.path.normpath(dst))
     return "/images/thumbs/" + name, dst
+
+
+def tile_img(label, filename, aria_hidden=True, style=""):
+    """photo_img(), but showing the small preview copy -- for the homepage
+    gallery and the Species page tiles, where photos are shown small. The
+    full-screen view still opens the full photo."""
+    thumb = thumb_for(filename)
+    if not thumb:
+        return photo_img(label, filename, aria_hidden, style)
+    alt = "" if aria_hidden else escape(label, True)
+    return '<div class="photo has-photo"><img src="%s" alt="%s"%s%s loading="lazy"></div>' % (
+        escape(thumb[0], True), alt, dims_attr(thumb[1]), style)
 
 
 def write(path, content):
@@ -856,8 +880,12 @@ def page(title, description, active, body, canonical, extra_head="", share_image
 # ---------------------------------------------------------------------------
 
 def build_home():
-    families_in_nav = ["Raptors & Owls", "Herons, Egrets & Ibis", "Starlings, Mynas & Thrushes",
-                        "Bulbuls, Warblers & White-eyes", "Sunbirds, Flowerpeckers & Munias"]
+    # The "Browse" chips: the HOME_CHIPS families with the most photographed
+    # species, biggest first (a tie keeps the Species page's shelf order).
+    def photographed(entries):
+        return sum(1 for slug, *_ in entries if photo_files(slug))
+    ranked = sorted(FAMILIES, key=lambda fam: -photographed(fam[1]))
+    families_in_nav = [name for name, entries in ranked[:HOME_CHIPS] if photographed(entries)]
     chips = "\n  ".join(
         '<a href="/species.html#%s" class="chip">%s</a>' % (family_anchor(f), f)
         for f in families_in_nav
@@ -881,7 +909,7 @@ def build_home():
     <figcaption><span class="name">%s</span><span class="when">%s</span></figcaption>
   </figure>""" % (col, slug, escape(sp["name"], True), escape(sp["name"]),
                    escape(fmt_date(taken)) if taken else "", escape(img_url(f), True),
-                   slug, photo_img(sp["name"], f, aria_hidden=False), escape(sp["name"]),
+                   slug, tile_img(sp["name"], f, aria_hidden=False), escape(sp["name"]),
                    escape(fmt_date_short(taken)) if taken else ""))
         # js/site.js lays these out in equal-width columns: on a four-column desktop
         # each photo goes in the column named by its data-col (that's what makes the
@@ -936,11 +964,7 @@ def shelf_tile(sp):
     style = ""
     if hero in TILE_FOCUS:
         style = ' style="object-position:50%% %d%%"' % TILE_FOCUS[hero]
-    thumb = thumb_for(hero)
-    if not thumb:
-        return photo_img(sp["name"], hero, style=style)
-    return '<div class="photo has-photo"><img src="%s" alt=""%s%s loading="lazy"></div>' % (
-        escape(thumb[0], True), dims_attr(thumb[1]), style)
+    return tile_img(sp["name"], hero, style=style)
 
 
 def build_species_index():
