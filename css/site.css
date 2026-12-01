@@ -286,6 +286,7 @@ a:hover { color: var(--color-accent-600); }
    but stops at 400px so it never dominates the copy beside it. */
 .about-portrait { flex: 0 0 clamp(240px, 26vw, 400px); }
 .about-portrait .photo { height: 260px; }  /* placeholder box only; a real photo sets its own height */
+.about-portrait .photo.has-photo { height: auto; }  /* the real photo sets the height */
 .about-portrait figcaption { text-align: center; }
 .about-copy { flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
 .about-copy h1 { font-size: clamp(26px, 4vw, 38px); }
@@ -345,7 +346,9 @@ a:hover { color: var(--color-accent-600); }
   .gallery { --cols: 3; }
   .latest-notes { grid-template-columns: repeat(2, 1fr); }
   .about-grid { flex-direction: column; }
-  .about-portrait { flex: none; }
+  /* stacked: the photo takes the full width. (Without this the figure shrank
+     to its caption's width until the photo loaded -- a tall, thin box.) */
+  .about-portrait { flex: none; align-self: stretch; }
   .two-col { flex-direction: column; }
   .two-col > div:first-child { border-right: 0; border-bottom: 2px solid var(--color-divider); }
 }
@@ -374,40 +377,42 @@ a:hover { color: var(--color-accent-600); }
   .latest-notes { grid-template-columns: 1fr; gap: 24px; }
   .note-row .photo { width: 100%; height: 160px; }
   .note-figure.pair { grid-template-columns: 1fr; }
-  .lightbox { padding: 16px; }
-  .lightbox-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
-  /* below the meta block instead of floating over the photo */
-  .lightbox-prev, .lightbox-next {
-    position: static; transform: none; width: 44px; height: 44px; margin-top: 14px;
-  }
-  .lightbox-next { margin-left: 10px; }
+  /* phones: no room beside the photo, so the arrows are two blocks under the
+     caption, half the photo's width each; the close button sits above the photo */
+  .lightbox { padding: 68px 16px 16px; }
+  .lightbox-frame { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .lightbox-frame > .photo, .lightbox-meta { grid-column: 1 / -1; }
+  .lightbox-prev, .lightbox-next { position: static; transform: none; width: auto; height: 48px; margin-top: 8px; }
+  .lightbox-close { top: 14px; right: 16px; }
 }
 
-/* — lightbox on desktop — the frame shrinks to the photo, so the caption is a
-   solid block exactly as wide as the photo, and the arrows sit just outside the
-   photo's edges instead of over a wide photo. The caption and the three buttons
-   are blocks inverted from the page: black on white in dark mode, white on pure
-   black in light mode. Click the photo to zoom (js/site.js). Phones keep the
-   layout above. */
+/* — lightbox, new look (phones and desktop) — the frame shrinks to the photo,
+   so the caption is a solid block exactly as wide as the photo. The caption and
+   the three buttons are blocks inverted from the page: black on white in dark
+   mode, white on pure black in light mode. Desktop adds arrows just outside the
+   photo's edges and click-to-zoom (js/site.js); phones keep pinch-zoom and put
+   the arrows under the caption (the max-width: 640px block above). */
+.lightbox { --lb-block: var(--color-text); --lb-ink: var(--color-bg); }
+:root:not([data-theme="dark"]) .lightbox { --lb-block: #000; --lb-ink: #fff; }
+.lightbox-frame { width: fit-content; max-width: min(920px, 100%); }
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  background: var(--lb-block); color: var(--lb-ink); border-color: var(--lb-block); font-size: 18px; }
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
+  background: var(--color-accent); border-color: var(--color-accent); color: #000; }
+/* width:0 + min-width:100% -- the caption takes the photo's width and never widens
+   the frame itself, so on a narrow tall photo the text wraps instead */
+.lightbox-meta { width: 0; min-width: 100%; box-sizing: border-box; margin-top: 0; padding: 14px 18px; flex-wrap: wrap; align-items: center;
+  background: var(--lb-block); color: var(--lb-ink); }
+.lightbox-meta a { color: var(--lb-ink); }
+.lb-when { color: color-mix(in srgb, var(--lb-ink) 65%, transparent); }
+.lb-link { border-color: color-mix(in srgb, var(--lb-ink) 50%, transparent); }
+.lightbox .photo.has-photo { overflow: hidden; }
+
 @media (min-width: 641px) {
-  .lightbox { --lb-block: var(--color-text); --lb-ink: var(--color-bg); padding: 40px 84px; }
-  :root:not([data-theme="dark"]) .lightbox { --lb-block: #000; --lb-ink: #fff; }
-  .lightbox-frame { width: fit-content; max-width: min(920px, 100%); }
+  .lightbox { padding: 40px 84px; }
   .lightbox-prev { left: auto; right: calc(100% + 16px); }
   .lightbox-next { right: auto; left: calc(100% + 16px); }
-  .lightbox-close, .lightbox-prev, .lightbox-next {
-    background: var(--lb-block); color: var(--lb-ink); border-color: var(--lb-block); font-size: 18px; }
-  .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
-    background: var(--color-accent); border-color: var(--color-accent); color: #000; }
-  /* width:0 + min-width:100% -- the caption takes the photo's width and never widens
-     the frame itself, so on a narrow tall photo the text wraps instead */
-  .lightbox-meta { width: 0; min-width: 100%; box-sizing: border-box; margin-top: 0; padding: 14px 18px; flex-wrap: wrap; align-items: center;
-    background: var(--lb-block); color: var(--lb-ink); }
-  .lightbox-meta a { color: var(--lb-ink); }
-  .lb-when { color: color-mix(in srgb, var(--lb-ink) 65%, transparent); }
-  .lb-link { border-color: color-mix(in srgb, var(--lb-ink) 50%, transparent); }
   /* click-to-zoom: the photo's box clips the enlarged image */
-  .lightbox .photo.has-photo { overflow: hidden; }
   .lightbox .lb-img { cursor: zoom-in; transition: transform .25s ease; }
   .lightbox .photo.is-zoomed .lb-img { cursor: zoom-out; }
 }
