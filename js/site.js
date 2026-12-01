@@ -229,34 +229,47 @@
       size = w && h ? [w, h] : null;
       if (size) fit(); else { imgEl.style.width = ""; imgEl.style.height = ""; }
       var my = ++loadToken;
-      var pic = new Image();
-      pic.src = full;
-      // Already downloaded (seen before, or the big photo on a species page):
-      // straight in, no in-between step at all.
-      if (pic.complete && pic.naturalWidth) {
-        imgEl.src = full;
+      // Hide whatever photo was in the frame last time, right now: a browser
+      // keeps showing the old picture until a new one is ready. Until then the
+      // frame is a plain dark block of the right shape.
+      imgEl.style.visibility = "hidden";
+      photoEl.classList.add("is-loading");
+      var fullShown = false;
+      put(full, my, function () { return true; }, function () {
+        fullShown = true;
         photoEl.classList.remove("is-loading");
-        return;
-      }
+      });
       var preview = inner && inner.complete && inner.naturalWidth ? inner.currentSrc || inner.src : "";
       if (preview && preview.indexOf(full) === -1) {
-        imgEl.src = preview;
-        photoEl.classList.add("is-loading");
-      } else if (!preview) {
-        // nothing to show yet: an empty box of the right shape, not the last photo
-        imgEl.removeAttribute("src");
-        photoEl.classList.add("is-loading");
+        put(preview, my, function () { return !fullShown; });
       }
-      pic.onload = pic.onerror = function () {
-        if (my !== loadToken) return;     // already moved on to another photo
-        imgEl.src = full;
-        photoEl.classList.remove("is-loading");
-      };
+    }
+    // Put a photo in the frame only once it is fully downloaded and decoded, so
+    // it never appears half-drawn, broken or late. ok() is checked at that
+    // moment (the small preview must not replace a full photo already shown).
+    function put(url, my, ok, done) {
+      var pic = new Image();
+      pic.src = url;
+      var ready = pic.decode ? pic.decode() : new Promise(function (res, rej) { pic.onload = res; pic.onerror = rej; });
+      function go() {
+        if (my !== loadToken || !ok()) return;
+        imgEl.onload = function () { if (my === loadToken) imgEl.style.visibility = ""; };
+        imgEl.src = url;
+        if (imgEl.complete && imgEl.naturalWidth) imgEl.style.visibility = "";
+        if (done) done();
+      }
+      ready.then(go, go);
+    }
+    function unload() {
+      loadToken++;
+      imgEl.removeAttribute("src");
+      imgEl.style.visibility = "hidden";
     }
     window.addEventListener("resize", function () { if (box.classList.contains("is-open")) fit(); });
 
     function close() {
       unzoom();
+      unload();     // so the next photo opened never shows this one first
       box.classList.remove("is-open");
       box.setAttribute("aria-hidden", "true");
       current = null;

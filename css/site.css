@@ -417,7 +417,7 @@ a:hover { color: var(--color-accent-600); }
   .lightbox .photo.is-zoomed .lb-img { cursor: zoom-out; }
 }
 
-/* while the full photo is on its way: the box already has the photo's shape,
-   showing the small copy (or a plain block if there isn't one) */
-.lightbox .photo.has-photo.is-loading { background: color-mix(in srgb, var(--lb-block) 35%, transparent); }
-.lightbox .photo.is-loading .lb-img:not([src]) { visibility: hidden; }
+/* The photo's slot in the full-screen view: a plain dark block, the photo's
+   shape, which is all you see for the moment before a photo is ready (never the
+   page's light-grey placeholder box). The photo covers it once it's in. */
+.lightbox .photo.has-photo { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .08); }
