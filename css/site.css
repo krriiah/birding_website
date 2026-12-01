@@ -420,4 +420,7 @@ a:hover { color: var(--color-accent-600); }
 /* The photo's slot in the full-screen view: a plain dark block, the photo's
    shape, which is all you see for the moment before a photo is ready (never the
    page's light-grey placeholder box). The photo covers it once it's in. */
-.lightbox .photo.has-photo { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .08); }
+.lightbox .photo.has-photo { background: rgba(255, 255, 255, .07); background-clip: padding-box;
+  /* the outline is the caption block's colour, so photo and caption are one piece
+     (a faint light outline here showed up as a white ring in light mode) */
+  border-color: var(--lb-block); }
