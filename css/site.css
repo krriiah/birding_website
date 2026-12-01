@@ -416,3 +416,8 @@ a:hover { color: var(--color-accent-600); }
   .lightbox .lb-img { cursor: zoom-in; transition: transform .25s ease; }
   .lightbox .photo.is-zoomed .lb-img { cursor: zoom-out; }
 }
+
+/* while the full photo is on its way: the box already has the photo's shape,
+   showing the small copy (or a plain block if there isn't one) */
+.lightbox .photo.has-photo.is-loading { background: color-mix(in srgb, var(--lb-block) 35%, transparent); }
+.lightbox .photo.is-loading .lb-img:not([src]) { visibility: hidden; }

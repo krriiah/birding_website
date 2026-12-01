@@ -189,8 +189,8 @@
       if (img) {
         photoEl.classList.add("has-photo");
         photoEl.removeAttribute("data-label");
-        imgEl.src = img;
         imgEl.alt = el.getAttribute("data-name") || "";
+        load(el, img);
       } else {
         photoEl.classList.remove("has-photo");
         photoEl.setAttribute("data-label", el.getAttribute("data-label") || "");
@@ -205,6 +205,55 @@
       box.setAttribute("aria-hidden", "false");
       closeBtn.focus();
     }
+
+    // Opening a photo without a jump: size the frame for the photo straight
+    // away (from data-w/data-h), show the small copy already loaded on the page
+    // in it, and swap in the full photo once it has arrived. Before this, the
+    // frame opened empty or showed the previous photo, then jumped.
+    var loadToken = 0;
+    var size = null;
+    function fit() {
+      if (!size) return;
+      var cs = getComputedStyle(box);
+      // less 2px for the photo box's 1px border
+      var maxW = Math.min(920, window.innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) - 2;
+      var maxH = Math.min(window.innerHeight * 0.64, 620);
+      var s = Math.min(maxW / size[0], maxH / size[1], 1);
+      imgEl.style.width = Math.round(size[0] * s) + "px";
+      imgEl.style.height = Math.round(size[1] * s) + "px";
+    }
+    function load(el, full) {
+      var inner = el.querySelector("img");
+      var w = +el.getAttribute("data-w"), h = +el.getAttribute("data-h");
+      if (!(w && h) && inner) { w = +inner.getAttribute("width"); h = +inner.getAttribute("height"); }
+      size = w && h ? [w, h] : null;
+      if (size) fit(); else { imgEl.style.width = ""; imgEl.style.height = ""; }
+      var my = ++loadToken;
+      var pic = new Image();
+      pic.src = full;
+      // Already downloaded (seen before, or the big photo on a species page):
+      // straight in, no in-between step at all.
+      if (pic.complete && pic.naturalWidth) {
+        imgEl.src = full;
+        photoEl.classList.remove("is-loading");
+        return;
+      }
+      var preview = inner && inner.complete && inner.naturalWidth ? inner.currentSrc || inner.src : "";
+      if (preview && preview.indexOf(full) === -1) {
+        imgEl.src = preview;
+        photoEl.classList.add("is-loading");
+      } else if (!preview) {
+        // nothing to show yet: an empty box of the right shape, not the last photo
+        imgEl.removeAttribute("src");
+        photoEl.classList.add("is-loading");
+      }
+      pic.onload = pic.onerror = function () {
+        if (my !== loadToken) return;     // already moved on to another photo
+        imgEl.src = full;
+        photoEl.classList.remove("is-loading");
+      };
+    }
+    window.addEventListener("resize", function () { if (box.classList.contains("is-open")) fit(); });
 
     function close() {
       unzoom();
@@ -256,6 +305,7 @@
     }
     imgEl.addEventListener("click", function (e) {
       if (!canZoom.matches || !photoEl.classList.contains("has-photo")) return;
+      if (photoEl.classList.contains("is-loading")) return;   // wait for the sharp photo
       if (photoEl.classList.contains("is-zoomed")) { unzoom(); return; }
       var scale = Math.max(1.5, imgEl.naturalWidth / imgEl.offsetWidth);
       photoEl.classList.add("is-zoomed");

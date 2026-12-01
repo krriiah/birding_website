@@ -637,6 +637,13 @@ def tile_img(label, filename, aria_hidden=True, style=""):
         escape(thumb[0], True), alt, dims_attr(thumb[1]), style)
 
 
+def size_data(filename):
+    """' data-w=".." data-h=".."' -- a photo's full size, so the full-screen view
+    can open at the right shape before the file has arrived (js/site.js)."""
+    dims = image_pixel_size(os.path.join(ROOT, "images", "species", filename))
+    return ' data-w="%d" data-h="%d"' % dims if dims else ""
+
+
 def write(path, content):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -905,11 +912,11 @@ def build_home():
             taken = photo_date(f)       # the date this photo was taken; None if never known
             figs.append("""  <figure data-col="%d">
     <div><a class="photo-link" href="/species/%s.html" data-lightbox="home" data-label="%s"
-       data-name="%s" data-when="%s" data-img="%s" data-href="/species/%s.html">%s</a></div>
+       data-name="%s" data-when="%s" data-img="%s"%s data-href="/species/%s.html">%s</a></div>
     <figcaption><span class="name">%s</span><span class="when">%s</span></figcaption>
   </figure>""" % (col, slug, escape(sp["name"], True), escape(sp["name"]),
                    escape(fmt_date(taken)) if taken else "", escape(img_url(f), True),
-                   slug, tile_img(sp["name"], f, aria_hidden=False), escape(sp["name"]),
+                   size_data(f), slug, tile_img(sp["name"], f, aria_hidden=False), escape(sp["name"]),
                    escape(fmt_date_short(taken)) if taken else ""))
         # js/site.js lays these out in equal-width columns: on a four-column desktop
         # each photo goes in the column named by its data-col (that's what makes the
@@ -1071,14 +1078,14 @@ def build_species_detail():
                     'data-w="%d" data-h="%d"><img src="%s" alt="" width="%d" height="%d" loading="lazy"></button>' % (
                         " is-active" if n == 0 else "", n + 1, len(files), "true" if n == 0 else "false",
                         escape(sp["name"], True), escape(sp["name"], True), photo_when(f),
-                        escape(img_url(f), True), w, h, escape(img_url(f), True), w, h))
+                        escape(img_url(f), True), w, h, escape((thumb_for(f) or (img_url(f),))[0], True), w, h))
             strip = '<div class="sp-strip" role="group" aria-label="%s photos">\n    %s\n  </div>' % (
                 escape(sp["name"], True), "\n    ".join(thumbs))
 
         if files:
-            hero_html = '<a class="photo-link" href="/species/%s.html" %s data-label="%s" data-name="%s" data-when="%s" data-img="%s">%s</a>\n  %s' % (
+            hero_html = '<a class="photo-link" href="/species/%s.html" %s data-label="%s" data-name="%s" data-when="%s" data-img="%s"%s>%s</a>\n  %s' % (
                 sp["slug"], hero_trigger, hero_label, escape(sp["name"]), photo_when(hero_img),
-                escape(img_url(hero_img), True), photo(sp["name"], key=sp["slug"], aria_hidden=False), strip)
+                escape(img_url(hero_img), True), size_data(hero_img), photo(sp["name"], key=sp["slug"], aria_hidden=False), strip)
         else:
             # No photo yet: a slim note, not a tall empty box.
             hero_html = '<div class="sp-nophoto">Not photographed yet</div>'
