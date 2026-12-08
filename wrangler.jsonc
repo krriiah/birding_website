@@ -1,0 +1,17 @@
+// Cloudflare's settings for publishing this site. When a change reaches GitHub,
+// Cloudflare reads this file and publishes the upload/ folder -- the finished
+// site that `python3 scripts/build.py` makes on your Mac. Nothing is built on
+// Cloudflare's side.
+{
+  // must stay the name of the existing Cloudflare Worker that serves
+  // krishbirding.com, or Cloudflare would make a second, separate site
+  "name": "autumn-block-9264",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./upload",
+    // /about.html -> /about, as the site already does today
+    "html_handling": "auto-trailing-slash",
+    // a missing address shows upload/404.html, as today
+    "not_found_handling": "404-page"
+  }
+}

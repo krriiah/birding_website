@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://krishbirding.com/sitemap.xml

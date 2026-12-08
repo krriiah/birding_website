@@ -1,4 +1,6 @@
-upload/
 .DS_Store
 __pycache__/
 *.pyc
+# kept on this Mac only
+HANDOFF.md
+.claude/
