@@ -25,11 +25,14 @@ any `gh_…` files in Downloads to the Trash.)
 3. Choose **File → Add Local Repository…**, click **Choose…**, pick
    **Desktop → website**, and click **Add Repository**.
 4. Click **Publish repository** (top right). Set:
-   - **Name:** krishbirding
+   - **Name:** birding_website
    - **Keep this code private:** **untick** it (you chose public)
    then click **Publish Repository**. It uploads the site (about 45MB, so give it
    a minute).
-5. Tell Claude "it's published". Claude checks github.com/krriiah/krishbirding.
+   - Left it ticked by mistake? Nothing breaks. To make it public later, go to
+     github.com/krriiah/birding_website → **Settings** → scroll to the bottom
+     (**Danger Zone**) → **Change visibility** → **Change to public**, and confirm.
+5. Tell Claude "it's published". Claude checks github.com/krriiah/birding_website.
 
 ## Part 2 — Link Cloudflare to the repository (about 5 minutes)
 
@@ -41,9 +44,9 @@ Do this once Claude says the repository is up.
 3. Open **Settings**, find **Build** (it may say *Git repository*), and click
    **Connect**.
 4. Choose **GitHub**. GitHub asks you to install the Cloudflare app: pick
-   **Only select repositories**, choose **krishbirding**, and approve.
+   **Only select repositories**, choose **birding_website**, and approve.
 5. Back in Cloudflare, set:
-   - **Repository:** krriiah/krishbirding
+   - **Repository:** krriiah/birding_website
    - **Branch:** main
    - **Build command:** leave it **empty**
    - **Deploy command:** `npx wrangler deploy` (usually already filled in)
