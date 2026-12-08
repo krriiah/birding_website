@@ -228,6 +228,7 @@ HOME_PINNED = [
     "red-tailed-hawk-6.jpg",
     "mallard-3.jpg",
     "american-robin-4.jpg",
+    "red-tailed-hawk-5.jpg",      # 8 Dec: hawk in flight, lit orange
 ]
 
 # On the Species page every bird's tile is the same wide shape, so a tall photo
