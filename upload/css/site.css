@@ -424,3 +424,18 @@ a:hover { color: var(--color-accent-600); }
   /* the outline is the caption block's colour, so photo and caption are one piece
      (a faint light outline here showed up as a white ring in light mode) */
   border-color: var(--lb-block); }
+
+/* light mode: a thin white edge around the black photo-and-caption piece, so it
+   stands off the dark backdrop the way the white piece does in dark mode. Drawn
+   as shadows on the photo (top and sides) and the caption (sides and bottom), so
+   there's no white line where the two meet. */
+:root:not([data-theme="dark"]) .lightbox .photo.has-photo {
+  box-shadow: 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff, 1px -1px 0 #fff, -1px -1px 0 #fff; }
+:root:not([data-theme="dark"]) .lightbox-meta {
+  box-shadow: 0 1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff, 1px 1px 0 #fff, -1px 1px 0 #fff; }
+/* ...and the same edge on the black ‹ › × buttons, so they match */
+:root:not([data-theme="dark"]) .lightbox-close,
+:root:not([data-theme="dark"]) .lightbox-prev,
+:root:not([data-theme="dark"]) .lightbox-next { box-shadow: 0 0 0 1px #fff; }
+/* "View species page" in regular weight, not bold */
+.lightbox .lb-link { font-weight: 400; }
