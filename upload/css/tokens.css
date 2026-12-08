@@ -9,8 +9,8 @@
   --color-bg: #f5f2e6;
   --color-surface: #ece9dd;
   --color-text: #201e1d;
-  --color-accent: #686d75;
-  --color-accent-2: #686d75;
+  --color-accent: #4a6b34;
+  --color-accent-2: #4a6b34;
   --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
 
   --color-neutral-100: #f8f4f4;
@@ -23,25 +23,25 @@
   --color-neutral-800: #444141;
   --color-neutral-900: #2d2b2b;
 
-  --color-accent-100: #f2f3f5;
-  --color-accent-200: #e2e4e7;
-  --color-accent-300: #c8cbd0;
-  --color-accent-400: #9da2a9;
-  --color-accent-500: #686d75;
-  --color-accent-600: #50545b;
-  --color-accent-700: #3d4046;
-  --color-accent-800: #2b2d31;
-  --color-accent-900: #1b1c1f;
+  --color-accent-100: #f0f4ec;
+  --color-accent-200: #dde8d4;
+  --color-accent-300: #bcd2aa;
+  --color-accent-400: #86a86c;
+  --color-accent-500: #4a6b34;
+  --color-accent-600: #3d5a2b;
+  --color-accent-700: #304722;
+  --color-accent-800: #223318;
+  --color-accent-900: #15200f;
 
-  --color-accent-2-100: #f2f3f5;
-  --color-accent-2-200: #e2e4e7;
-  --color-accent-2-300: #c8cbd0;
-  --color-accent-2-400: #9da2a9;
-  --color-accent-2-500: #686d75;
-  --color-accent-2-600: #50545b;
-  --color-accent-2-700: #3d4046;
-  --color-accent-2-800: #2b2d31;
-  --color-accent-2-900: #1b1c1f;
+  --color-accent-2-100: #f0f4ec;
+  --color-accent-2-200: #dde8d4;
+  --color-accent-2-300: #bcd2aa;
+  --color-accent-2-400: #86a86c;
+  --color-accent-2-500: #4a6b34;
+  --color-accent-2-600: #3d5a2b;
+  --color-accent-2-700: #304722;
+  --color-accent-2-800: #223318;
+  --color-accent-2-900: #15200f;
 
   --font-heading: "Archivo", system-ui, sans-serif;
   --font-heading-weight: 800;
@@ -82,30 +82,30 @@
   --color-neutral-800: #eae7e7;
   --color-neutral-900: #f8f4f4;
 
-  /* accent is silver (gold until Dec 2026) — tuned lighter so hover/active
+  /* accent is moss green (gold, then silver, until Dec 2026) — tuned lighter so hover/active
      read as "brighter" against black, the opposite of the light-mode
-     "darker on hover" direction. Light mode's silver is darker (#686d75)
+     "darker on hover" direction. Light mode's green is darker (#4a6b34)
      so small accent text stays readable on the cream background. */
-  --color-accent: #c4c8ce;
-  --color-accent-2: #c4c8ce;
-  --color-accent-100: #1c1d20;
-  --color-accent-200: #2a2c30;
-  --color-accent-300: #4a4d53;
-  --color-accent-400: #8d9198;
-  --color-accent-500: #c4c8ce;
-  --color-accent-600: #d6d9dd;
-  --color-accent-700: #e6e8eb;
-  --color-accent-800: #f1f2f4;
-  --color-accent-900: #f8f9fa;
-  --color-accent-2-100: #1c1d20;
-  --color-accent-2-200: #2a2c30;
-  --color-accent-2-300: #4a4d53;
-  --color-accent-2-400: #8d9198;
-  --color-accent-2-500: #c4c8ce;
-  --color-accent-2-600: #d6d9dd;
-  --color-accent-2-700: #e6e8eb;
-  --color-accent-2-800: #f1f2f4;
-  --color-accent-2-900: #f8f9fa;
+  --color-accent: #9cc27a;
+  --color-accent-2: #9cc27a;
+  --color-accent-100: #161c12;
+  --color-accent-200: #223019;
+  --color-accent-300: #3c5230;
+  --color-accent-400: #6e9152;
+  --color-accent-500: #9cc27a;
+  --color-accent-600: #b0d293;
+  --color-accent-700: #c6e0b0;
+  --color-accent-800: #dcedcf;
+  --color-accent-900: #eef6e7;
+  --color-accent-2-100: #161c12;
+  --color-accent-2-200: #223019;
+  --color-accent-2-300: #3c5230;
+  --color-accent-2-400: #6e9152;
+  --color-accent-2-500: #9cc27a;
+  --color-accent-2-600: #b0d293;
+  --color-accent-2-700: #c6e0b0;
+  --color-accent-2-800: #dcedcf;
+  --color-accent-2-900: #eef6e7;
 
   --shadow-sm: 0 1px 2px color-mix(in srgb, #000000 40%, transparent);
   --shadow-md: 0 3px 10px color-mix(in srgb, #000000 45%, transparent);
