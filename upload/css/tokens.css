@@ -9,8 +9,8 @@
   --color-bg: #f5f2e6;
   --color-surface: #ece9dd;
   --color-text: #201e1d;
-  --color-accent: #c8860f;
-  --color-accent-2: #c8860f;
+  --color-accent: #686d75;
+  --color-accent-2: #686d75;
   --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
 
   --color-neutral-100: #f8f4f4;
@@ -23,25 +23,25 @@
   --color-neutral-800: #444141;
   --color-neutral-900: #2d2b2b;
 
-  --color-accent-100: #fdf3e2;
-  --color-accent-200: #fae0b8;
-  --color-accent-300: #f0c47e;
-  --color-accent-400: #dfa347;
-  --color-accent-500: #c8860f;
-  --color-accent-600: #a86c0a;
-  --color-accent-700: #875407;
-  --color-accent-800: #654006;
-  --color-accent-900: #452c04;
+  --color-accent-100: #f2f3f5;
+  --color-accent-200: #e2e4e7;
+  --color-accent-300: #c8cbd0;
+  --color-accent-400: #9da2a9;
+  --color-accent-500: #686d75;
+  --color-accent-600: #50545b;
+  --color-accent-700: #3d4046;
+  --color-accent-800: #2b2d31;
+  --color-accent-900: #1b1c1f;
 
-  --color-accent-2-100: #fdf3e2;
-  --color-accent-2-200: #fae0b8;
-  --color-accent-2-300: #f0c47e;
-  --color-accent-2-400: #dfa347;
-  --color-accent-2-500: #c8860f;
-  --color-accent-2-600: #a86c0a;
-  --color-accent-2-700: #875407;
-  --color-accent-2-800: #654006;
-  --color-accent-2-900: #452c04;
+  --color-accent-2-100: #f2f3f5;
+  --color-accent-2-200: #e2e4e7;
+  --color-accent-2-300: #c8cbd0;
+  --color-accent-2-400: #9da2a9;
+  --color-accent-2-500: #686d75;
+  --color-accent-2-600: #50545b;
+  --color-accent-2-700: #3d4046;
+  --color-accent-2-800: #2b2d31;
+  --color-accent-2-900: #1b1c1f;
 
   --font-heading: "Archivo", system-ui, sans-serif;
   --font-heading-weight: 800;
@@ -82,29 +82,30 @@
   --color-neutral-800: #eae7e7;
   --color-neutral-900: #f8f4f4;
 
-  /* accent is warm gold, matching the tubelight's own glow — tuned lighter
-     so hover/active read as "brighter" against black, the opposite of the
-     light-mode "darker on hover" direction */
-  --color-accent: #e6ac4a;
-  --color-accent-2: #e6ac4a;
-  --color-accent-100: #3a2a10;
-  --color-accent-200: #4f3814;
-  --color-accent-300: #8a5f1a;
-  --color-accent-400: #c48a2e;
-  --color-accent-500: #e6ac4a;
-  --color-accent-600: #f0c478;
-  --color-accent-700: #f7dba8;
-  --color-accent-800: #fbecd2;
-  --color-accent-900: #fdf6ea;
-  --color-accent-2-100: #3a2a10;
-  --color-accent-2-200: #4f3814;
-  --color-accent-2-300: #8a5f1a;
-  --color-accent-2-400: #c48a2e;
-  --color-accent-2-500: #e6ac4a;
-  --color-accent-2-600: #f0c478;
-  --color-accent-2-700: #f7dba8;
-  --color-accent-2-800: #fbecd2;
-  --color-accent-2-900: #fdf6ea;
+  /* accent is silver (gold until Dec 2026) — tuned lighter so hover/active
+     read as "brighter" against black, the opposite of the light-mode
+     "darker on hover" direction. Light mode's silver is darker (#686d75)
+     so small accent text stays readable on the cream background. */
+  --color-accent: #c4c8ce;
+  --color-accent-2: #c4c8ce;
+  --color-accent-100: #1c1d20;
+  --color-accent-200: #2a2c30;
+  --color-accent-300: #4a4d53;
+  --color-accent-400: #8d9198;
+  --color-accent-500: #c4c8ce;
+  --color-accent-600: #d6d9dd;
+  --color-accent-700: #e6e8eb;
+  --color-accent-800: #f1f2f4;
+  --color-accent-900: #f8f9fa;
+  --color-accent-2-100: #1c1d20;
+  --color-accent-2-200: #2a2c30;
+  --color-accent-2-300: #4a4d53;
+  --color-accent-2-400: #8d9198;
+  --color-accent-2-500: #c4c8ce;
+  --color-accent-2-600: #d6d9dd;
+  --color-accent-2-700: #e6e8eb;
+  --color-accent-2-800: #f1f2f4;
+  --color-accent-2-900: #f8f9fa;
 
   --shadow-sm: 0 1px 2px color-mix(in srgb, #000000 40%, transparent);
   --shadow-md: 0 3px 10px color-mix(in srgb, #000000 45%, transparent);

@@ -748,7 +748,6 @@ FOOTER_HTML = """
   <nav class="links">
     <a href="mailto:kky5163@psu.edu">Email</a>
     <a href="https://ebird.org/profile/OTY5ODg3OA" rel="noopener">eBird</a>
-    <a href="https://www.instagram.com/krishbirding/" rel="noopener">Instagram</a>
   </nav>
 </footer>
 """ % {"year": TODAY.year, "name": SITE_NAME}
@@ -978,8 +977,8 @@ def build_species_index():
     head = """
 <section class="page-head wrap-bare">
   <div class="kicker">Species</div>
-  <h1>Everything I've seen, up to %s.</h1>
-  <p>%d species across %d observations. Older pictures clicked on a nikon coolpix 1000, and anything after june &rsquo;26 clicked on %s. All images are slightly compressed .jpegs, and some birds have some cool additional shots visible only on their species tab!</p>
+  <h1>all birds spotted, up to %s.</h1>
+  <p>%d species across %d observations. Older pictures clicked on a nikon coolpix 1000, and anything after june &rsquo;26 clicked on %s. All images are slightly compressed .jpegs, and some birds have some cool additional shots visible only on their species tab.</p>
 </section>
 <section class="stats rule wrap-bare">
   <div class="stat"><div class="stat-num accent">%d</div><div class="stat-label">Species</div></div>
@@ -1325,8 +1324,8 @@ def build_about():
     %s%s
   </figure>
   <div class="about-copy">
-    <h1>avid birder, and reluctant photographer.</h1>
-    <p>%d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Species and sightings come from eBird, and photos are going up as soon as I stop being lazy and pop my SD card out of my camera. Feel free to DM me on Instagram, or shoot me an email if you have any questions!</p>
+    <h1>amateur bird observer.</h1>
+    <p>%d species logged on eBird so far, split between Bengaluru, New York, and Pennsylvania. Species and sightings come from eBird, and photos are going up as soon as I stop being lazy and pop my SD card out of my camera. shoot me an email for any queries.</p>
   </div>
 </div>
 <div class="two-col rule">
@@ -1348,7 +1347,6 @@ def build_about():
   <div class="chips">
     <a class="chip" href="mailto:kky5163@psu.edu">email</a>
     <a class="chip" href="https://ebird.org/profile/OTY5ODg3OA" rel="noopener">eBird</a>
-    <a class="chip" href="https://www.instagram.com/krishbirding/" rel="noopener">Instagram</a>
   </div>
 </div>
 """ % (portrait, caption, TOTAL_SPECIES, patch_rows, gear_rows)

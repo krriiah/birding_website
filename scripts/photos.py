@@ -146,7 +146,7 @@ PHOTOS = {
 PORTRAIT = "portrait.jpg"
 
 # The photo people see when a link to the site gets pasted somewhere — an
-# Instagram DM, iMessage, Slack, a Google result. Put a species slug here and
+# text message, iMessage, Slack, a Google result. Put a species slug here and
 # that bird's featured photo (the first one listed for it above) gets used.
 #
 # Leave it as None and the site falls back to whatever photo you added most
