@@ -119,7 +119,7 @@ PHOTOS = {
     # leads its list because you labelled it the hero; the new robin (american-robin-5, 25 Oct)
     # stays behind the current robin hero -- your call, 2 Nov.
     "black-capped-chickadee": ["black-capped-chickadee-2.jpg", "black-capped-chickadee.jpg"],
-    "blue-jay": ["blue-jay.jpg", "blue-jay-2.jpg", "blue-jay-3.jpg"],
+    "blue-jay": ["blue-jay-3.jpg", "blue-jay-2.jpg"],
     "coopers-hawk": ["coopers-hawk-crop.jpg", "coopers-hawk.jpg"],
     "canada-goose": ["canada-goose.jpg", "canada-goose-2.jpg"],
     "mallard": ["mallard.jpg", "mallard-2.jpg", "mallard-3.jpg"],
@@ -269,4 +269,5 @@ HOME_EXCLUDE = [
     "wood-duck",
     "rusty-blackbird",
     "tufted-titmouse",
+    "white-breasted-nuthatch",   # "for now", 8 Dec
 ]
