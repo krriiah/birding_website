@@ -437,5 +437,9 @@ a:hover { color: var(--color-accent-600); }
 :root:not([data-theme="dark"]) .lightbox-close,
 :root:not([data-theme="dark"]) .lightbox-prev,
 :root:not([data-theme="dark"]) .lightbox-next { box-shadow: 0 0 0 1px #fff; }
-/* "View species page" in regular weight, not bold */
-.lightbox .lb-link { font-weight: 400; }
+/* "View species page →": a plain underlined link with an arrow, not a boxed
+   button (his pick, Dec 2026) */
+.lightbox .lb-link { font-weight: 400; font-size: 14px; border: 0; padding: 0; background: none;
+  text-decoration: underline; text-underline-offset: 3px; }
+.lightbox .lb-link::after { content: "\2192"; display: inline-block; margin-left: 6px; text-decoration: none; }
+.lightbox .lb-link:hover { color: var(--color-accent); }
