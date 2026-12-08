@@ -267,4 +267,6 @@ HOME_EXCLUDE = [
     "song-sparrow",
     "red-whiskered-bulbul",
     "wood-duck",
+    "rusty-blackbird",
+    "tufted-titmouse",
 ]
