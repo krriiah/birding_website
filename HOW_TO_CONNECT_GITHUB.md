@@ -1,33 +1,35 @@
 # Connecting the site to GitHub — one-time setup
 
-After this, publishing the site is just "Claude, publish it": Claude saves the
-change and sends it to GitHub, and Cloudflare updates krishbirding.com by itself
-within a minute or two. No more dragging the `upload` folder.
+After this, publishing the site takes one click: Claude saves the change, you
+press **Push origin** in the GitHub Desktop app, and Cloudflare updates
+krishbirding.com by itself within a minute or two. No more dragging the `upload`
+folder.
 
 There are three parts. Parts 1 and 2 are yours because they're sign-ins; tell
 Claude after each one.
 
 ---
 
-## Part 1 — Install GitHub's sign-in tool on this Mac (about 3 minutes)
+## Part 1 — GitHub Desktop: sign in and publish (about 5 minutes)
 
-1. Go to **cli.github.com** and click **Download for Mac**. Open the file you
-   get and click through the installer.
-2. Open the **Terminal** app (press ⌘-Space, type *Terminal*, press Return) and
-   paste this line, then press Return:
+(An earlier version of this guide used GitHub's Terminal tool. Its Mac installer
+isn't signed by GitHub, so macOS rightly refuses to open it. Skip it, and move
+any `gh_…` files in Downloads to the Trash.)
 
-   ```bash
-   gh auth login --web --git-protocol https
-   ```
-
-   - If it asks "Authenticate Git with your GitHub credentials?", answer **Y**.
-   - It shows a short code like `ABCD-1234`. Press Return and a browser page
-     opens: sign in as **krriiah** if asked, paste the code, and click
-     **Authorize**.
-   - The Terminal then says **Logged in as krriiah**. You can close it.
-
-3. Tell Claude "GitHub is signed in". Claude then creates the public repository
-   (it will be at github.com/krriiah/krishbirding) and uploads the site.
+1. Go to **desktop.github.com** and download **GitHub Desktop**. Unzip it, drag
+   **GitHub Desktop** into your **Applications** folder, and open it. This one is
+   signed by GitHub, so macOS opens it normally.
+2. Click **Sign in to GitHub.com**. Your browser opens: sign in as **krriiah** and
+   approve. Back in the app, accept the name and email it suggests.
+   (If it offers to hide your email, say yes.)
+3. Choose **File → Add Local Repository…**, click **Choose…**, pick
+   **Desktop → website**, and click **Add Repository**.
+4. Click **Publish repository** (top right). Set:
+   - **Name:** krishbirding
+   - **Keep this code private:** **untick** it (you chose public)
+   then click **Publish Repository**. It uploads the site (about 45MB, so give it
+   a minute).
+5. Tell Claude "it's published". Claude checks github.com/krriiah/krishbirding.
 
 ## Part 2 — Link Cloudflare to the repository (about 5 minutes)
 
@@ -54,8 +56,11 @@ existing **autumn-block-9264**, or krishbirding.com won't change.
 
 ## Part 3 — Claude checks it
 
-Tell Claude "Cloudflare is linked". Claude sends a test update and checks that
-krishbirding.com shows it.
+Tell Claude "Cloudflare is linked". Claude saves a small test change; you press
+**Push origin** in GitHub Desktop; Claude checks krishbirding.com shows it.
+
+**From then on:** whenever Claude says a change is saved, open GitHub Desktop and
+press **Push origin**. That's the whole deploy.
 
 ---
 
