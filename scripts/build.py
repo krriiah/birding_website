@@ -1373,7 +1373,10 @@ def build_misc():
     urls = ["/", "/species.html", "/notes.html", "/about.html"]
     urls += ["/species/%s.html" % s["slug"] for s in SPECIES]
     urls += ["/notes/%s.html" % n["slug"] for n in NOTES]
-    entries = "\n".join("  <url><loc>%s%s</loc></url>" % (SITE_URL, u) for u in urls)
+    # lastmod: the day the site was last built, so search engines know to
+    # come back and look again after an update.
+    entries = "\n".join("  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE_URL, u, TODAY.isoformat())
+                         for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % entries)
 
     body = """
@@ -1416,8 +1419,9 @@ def main():
         for name in removed:
             print("  - %s" % name)
     print("")
-    print("Ready to upload:  %s" % OUT)
-    print("Drag THAT folder to Cloudflare -- not the whole website folder.")
+    print("Built into:  %s" % OUT)
+    print("To publish: save it in GitHub Desktop (Commit to main), then click Push origin.")
+    print("Cloudflare updates krishbirding.com by itself. See HOW_TO_DEPLOY.md.")
 
 
 if __name__ == "__main__":
